@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.scrambletoolsdev.bar-contrast",
+  "name": "Bar contrast",
+  "version": "1.0.0",
+  "author": "scrambletoolsdev",
+  "license": "MIT",
+  "description": "Keeps bar text and icons readable over any wallpaper by recoloring the pixels that blend into it",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Bar contrast",
+    "description": "Keeps bar text and icons readable over any wallpaper. Its icon shows on hover beside the indicators and sets the threshold.",
+    "category": "Appearance",
+    "allowMultiple": false,
+    "defaultSection": "centerBegin"
+  }
+}

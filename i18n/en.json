@@ -1,0 +1,7 @@
+{
+  "tooltip": "Bar contrast",
+  "title": "Bar contrast",
+  "ratio": "%1:1",
+  "off": "Off",
+  "hint": "Bar text and icons change color where the wallpaper behind them gives less contrast than this. Right-click the slider to go back to %1."
+}
