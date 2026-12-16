@@ -1,0 +1,39 @@
+name: Shader
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    container: docker.io/library/archlinux@sha256:2c5ac1ad1892a11f26b77c0de62d15556ab4b11e97c166db9706f13e35ab77a7 # base-20261129.0.632636
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - name: Install qsb 6.12.1 from the 2026-12-01 Arch Linux Archive snapshot
+        run: |
+          echo 'Server = https://archive.archlinux.org/repos/2026/12/01/$repo/os/$arch' > /etc/pacman.d/mirrorlist
+          pacman -Syyuu --noconfirm --needed qt6-shadertools
+          test "$(pacman -Q qt6-shadertools)" = "qt6-shadertools 6.12.1-1"
+          pacman -Q qt6-shadertools qt6-base
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rebuild contrast.frag and compare it with the committed QSB
+        run: bash tools/shader.sh check
+
+      - name: Attest the rebuilt QSB
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: build/contrast.frag.qsb

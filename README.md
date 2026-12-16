@@ -42,10 +42,18 @@ The shell keeps running the plugin code it loaded at startup, so the new version
 
 ## Editing the shader
 
-The shader is compiled from `contrast.frag` with `qsb`, from the `qt6-shadertools` package:
+The shader is compiled from `contrast.frag` with `qsb` 6.12.1, from the `qt6-shadertools` package. After editing `contrast.frag`, rebuild it with:
 
 ```bash
-/usr/lib/qt6/bin/qsb --glsl "100 es,120,150" --hlsl 50 --msl 12 -o contrast.frag.qsb contrast.frag
+tools/shader.sh build
+```
+
+`tools/shader.sh check` rebuilds the shader into `build/` and fails unless the result matches the committed `contrast.frag.qsb` byte for byte. Both commands refuse any other version of `qsb`.
+
+On every push, the Shader workflow runs that check in an Arch Linux container pinned by digest, with `qsb` installed from the Arch Linux Archive snapshot of 2026-12-01. On `main` it then attests the rebuilt file, so you can confirm that your copy of `contrast.frag.qsb` was built from this repository:
+
+```bash
+gh attestation verify contrast.frag.qsb --repo scrambletoolsdev/omarchy-bar-contrast
 ```
 
 ## Limits
