@@ -246,7 +246,7 @@ BarWidget {
     stripSerial += 1
     var screenName = String(Screen.name || "screen").replace(/[^A-Za-z0-9_.-]/g, "_")
     stripProc.command = [
-      "bash", stripScript, backgroundLink,
+      "timeout", "--kill-after=1s", "30s", "bash", stripScript, backgroundLink,
       String(Screen.width), String(Screen.height), String(Screen.devicePixelRatio),
       String(surfaceRect.x), String(surfaceRect.y), String(surfaceRect.width), String(surfaceRect.height),
       runtimeDir + "/" + screenName + "-" + stripSerial + ".png"

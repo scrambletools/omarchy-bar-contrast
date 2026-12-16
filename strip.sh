@@ -13,7 +13,13 @@ case ${path,,} in
 *.mp4 | *.m4v | *.mov | *.webm | *.mkv | *.avi) exit 1 ;;
 esac
 
-read -r native_width native_height < <(magick identify -ping -format '%w %h\n' "$path[0]" 2>/dev/null | head -n 1)
+magick_bounded() {
+  MAGICK_MEMORY_LIMIT=512MiB MAGICK_MAP_LIMIT=0 MAGICK_DISK_LIMIT=0 MAGICK_THREAD_LIMIT=2 \
+    timeout --kill-after=1s 10s magick "$@" 2>/dev/null
+}
+
+dimensions=$(magick_bounded identify -ping -format '%w %h\n' "$path[0]") || exit 1
+read -r native_width native_height <<<"$dimensions"
 [[ $native_width =~ ^[0-9]+$ && $native_height =~ ^[0-9]+$ ]] || exit 1
 
 # Same cover scaling and centering as Qt's PreserveAspectCrop at the screen's device size.
@@ -42,9 +48,9 @@ read -r crop resize < <(awk \
 
 mkdir -p "$(dirname "$out")"
 partial="$out.partial"
-MAGICK_MEMORY_LIMIT=512MiB MAGICK_MAP_LIMIT=0 MAGICK_DISK_LIMIT=0 MAGICK_THREAD_LIMIT=2 \
-  timeout --kill-after=1s 10s magick "$path[0]" -crop "$crop" +repage -resize "$resize!" \
-  -alpha off -colorspace sRGB -depth 8 "PNG24:$partial" 2>/dev/null
+trap 'rm -f "$partial"' EXIT
+magick_bounded "$path[0]" -crop "$crop" +repage -resize "$resize!" \
+  -alpha off -colorspace sRGB -depth 8 "PNG24:$partial"
 mv -f "$partial" "$out"
 
 prefix=${out%-*}
