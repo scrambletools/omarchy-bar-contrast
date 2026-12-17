@@ -9,7 +9,7 @@ It is a bar widget whose only visible part is an icon that shows on hover. It pu
 ## Installing
 
 ```bash
-omarchy plugin add https://github.com/scrambletoolsdev/omarchy-bar-contrast.git --enable
+omarchy plugin add https://github.com/scrambletools/omarchy-bar-contrast.git --enable
 omarchy bar move io.github.scrambletoolsdev.bar-contrast --section centerBegin --index 0
 ```
 
@@ -53,7 +53,7 @@ tools/shader.sh build
 On every push, the Shader workflow runs that check in an Arch Linux container pinned by digest, with `qsb` installed from the Arch Linux Archive snapshot of 2026-12-01. On `main` it then attests the rebuilt file, so you can confirm that your copy of `contrast.frag.qsb` was built from this repository:
 
 ```bash
-gh attestation verify contrast.frag.qsb --repo scrambletoolsdev/omarchy-bar-contrast
+gh attestation verify contrast.frag.qsb --repo scrambletools/omarchy-bar-contrast
 ```
 
 ## Limits
